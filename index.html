@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>A Life</title>
+
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<meta name="theme-color" content="#8A5A6B" />
+
+<!-- iOS: makes "Add to Home Screen" launch full-screen with no browser chrome -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="A Life" />
+
+<!-- Android/Chrome: same effect via the manifest's display:standalone above -->
+<meta name="mobile-web-app-capable" content="yes" />
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script>
+  // the bundle does require("react") for its named imports (useState etc.) —
+  // this maps that to the React global the CDN scripts above just loaded
+  window.require = function (name) {
+    if (name === "react") return window.React;
+    if (name === "react-dom" || name === "react-dom/client") return window.ReactDOM;
+    throw new Error("Cannot require '" + name + "' in the browser build");
+  };
+</script>
+
+<style>
+  html, body { margin: 0; padding: 0; background: #F6F1E7; overscroll-behavior: none; }
+  #root { min-height: 100vh; min-height: 100dvh; }
+  /* keeps content clear of iPhone notches/home-indicator when running standalone */
+  @supports (padding: max(0px)) {
+    #root { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="life-sim.bundle.js"></script>
+  <script>
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(React.createElement(LifeSimBundle.default));
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

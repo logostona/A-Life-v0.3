@@ -1,0 +1,14 @@
+{
+  "name": "A Life",
+  "short_name": "A Life",
+  "description": "An LGBTQ+ life simulator",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F1E7",
+  "theme_color": "#8A5A6B",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
